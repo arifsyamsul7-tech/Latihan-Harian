@@ -1,96 +1,57 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coach Syamsul - Jalan Dewe</title><style>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coach Syamsul</title><style>
 *{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#eef2f1;color:#222;padding-bottom:90px}
-.head{background:#0f766e;color:#fff;padding:16px 16px 20px;border-radius:0 0 22px 22px}
-.head h1{margin:4px 0;font-size:21px}.head p{margin:2px 0;font-size:13px;line-height:1.5}
+.head{background:#0f766e;color:#fff;padding:16px;border-radius:0 0 22px 22px}.head h1{margin:4px 0;font-size:21px}.head p{margin:2px 0;font-size:13px;line-height:1.5}
 .badge{background:#fff;color:#0f766e;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800;display:inline-block}
 .card{background:#fff;margin:12px;border-radius:16px;padding:16px;box-shadow:0 2px 10px #0001}
 .coach{background:#d1fae5;border-left:5px solid #0f766e;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
 .warn{background:#fef3c7;border-left:5px solid #f59e0b;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
 .red{background:#fee2e2;border-left:5px solid #dc2626;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
-.good{background:#dcfce7;border-left:5px solid #16a34a;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
 .bar{height:12px;background:#eee;border-radius:99px;overflow:hidden}.fill{height:100%;background:#0f766e;width:0%}
-.dayrow{display:flex;gap:8px;overflow-x:auto;padding:0 12px}
-.dayrow button{border:1px solid #ddd;background:#fff;padding:9px 16px;border-radius:99px;font-weight:700;white-space:nowrap}
-.dayrow button.on{background:#0f766e;color:#fff;border-color:#0f766e}
-.task{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eee;align-items:flex-start}
-.task input{width:22px;height:22px;margin:0;flex-shrink:0}.task b{font-size:15px}.task small{color:#666}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:1px solid #eee;z-index:99}
-.nav button{border:0;background:none;font-size:12px;line-height:1.3}.nav button.on{color:#0f766e;font-weight:800}
-.page{display:none}.page.on{display:block}
-.tag{display:inline-block;background:#ccfbf1;color:#0f766e;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.tagred{display:inline-block;background:#fee2e2;color:#dc2626;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #eee;padding:8px}th{background:#f0fdfa}
+.dayrow{display:flex;gap:8px;overflow-x:auto;padding:0 12px}.dayrow button{border:1px solid #ddd;background:#fff;padding:9px 16px;border-radius:99px;font-weight:700;white-space:nowrap}.dayrow button.on{background:#0f766e;color:#fff}
+.task{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eee}.task input{width:22px;height:22px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:1px solid #eee;z-index:99}.nav button{border:0;background:none;font-size:12px;line-height:1.3}.nav button.on{color:#0f766e;font-weight:800}
+.page{display:none}.page.on{display:block}.tag{display:inline-block;background:#ccfbf1;color:#0f766e;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
 </style></head><body>
-
 <div id="p-latihan" class="page on">
-<div class="head"><span class="badge">● JALAN DEWE • TANPA WA HARIAN • OFFLINE</span><h1>Syamsul Arif, 34 Th</h1><p>Pasrepan • BB 74kg • TB 174cm • BMI 24,4 Ideal<br>✅ Ora Rokok ✅ Ora Gorengan ✅ Ora Alkohol<br>⚠️ PR: Mangan Akeh + Jarang Gerak<br><b>Aturan:</b> Buka app 10 detik, lakoni, HP dideleh.</p></div>
-<div class="card"><div style="display:flex;justify-content:space-between"><b>Target Mingguan Anda</b><b style="color:#0f766e" id="prog">0% (0/24)</b></div><div class="bar" style="margin:10px 0"><div id="fill" class="fill"></div></div><p style="font-size:13px;color:#666;margin:0">Opsional. Oleh ora dicentang, sing penting dilakoni.</p></div>
+<div class="head"><span class="badge">● ONLINE • JALAN DEWE</span><h1>Syamsul Arif, 34 Th</h1><p>Pasrepan • BB 74kg • TB 174cm<br>✅ Ora Rokok ✅ Ora Gorengan ✅ Ora Alkohol<br>⚠️ PR: Mangan Akeh + Jarang Gerak<br><b>REST mung 2: Pas KULAAN (dino iku tok) + Rabu Renang.</b></p></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Target Mingguan</b><b style="color:#0f766e" id="prog">0% (0/24)</b></div><div class="bar" style="margin:10px 0"><div id="fill" class="fill"></div></div></div>
 <div class="dayrow" id="days"></div>
-<div class="card"><span class="tag" id="tagHari">Senin</span><h2 style="margin:8px 0" id="judulHari"></h2><p style="color:#666;margin:0" id="waktuHari"></p><div class="coach" style="margin-top:12px"><b>💬 Pesan Coach:</b><br><span id="pesanCoach"></span></div></div>
+<div class="card"><span class="tag" id="tagHari"></span><h2 style="margin:8px 0" id="judulHari"></h2><p style="color:#666;margin:0" id="waktuHari"></p><div class="coach" style="margin-top:12px"><b>💬 Pesan Coach:</b><br><span id="pesanCoach"></span></div></div>
 <div class="card"><b>📋 Tugas Hari <span id="hariLabel"></span></b><div id="listLatihan"></div></div>
-<div class="card"><div class="warn"><b>🛻 Kulaan Hari Ini?</b><br><label style="font-size:14px"><input type="checkbox" id="kulaan" onchange="localStorage.setItem('kulaan',this.checked);render()" style="width:18px;height:18px"> Centang nek dino iki KULAAN Surabaya / Malang</label><br><small>Otomatis dadi LIBUR TOTAL. Ojo merasa bersalah.</small></div></div>
-<div class="card"><div class="red"><b>🚨 Kapan WA Coach? (Mung 5 Iki Tok)</b><br>1. Nyeri tajam > 2 dino ora ilang<br>2. Demam / loro, bingung latihan opo ora<br>3. Kulaan dadakan diluar jadwal<br>4. Jadwal lomba anak berubah<br>5. BB munggah terus padahal wes manut<br><br><b>Saliyane iku, OJO WA. Jalan terus.</b></div></div>
+<div class="card"><div class="warn"><b>🛻 KULAAN HARI INI? (Dino Iki Tok)</b><p style="font-size:14px">Nek dicentang, <b>DINO IKI TOK</b> libur. Sesuk e <b>NORMAL MANEH</b>.</p><label><input type="checkbox" id="kulaan" onchange="toggleKulaan(this.checked)" style="width:18px;height:18px"> ✅ Dino <span id="kulaanHari"></span> iki KULAAN</label></div></div>
+<div class="card"><div class="red"><b>🚨 WA Coach Mung Nek:</b> Nyeri >2 dino, Demam, Kulaan dadakan, Jadwal lomba berubah</div></div>
 </div>
-
-<div id="p-makan" class="page">
-<div class="head"><span class="badge">🥗 POLA MAKAN</span><h1>Atur Porsi, Bukan Diet</h1><p>Rumus Piring: 1/2 Sayur, 1/4 Protein, 1/4 Nasi.</p></div>
-<div class="card"><b>Sarapan:</b> Telor rebus 2 + Pisang 1 + Banyu 2 gelas.<br><br><b>Awan 13.00:</b> Nasi piring cilik + Sayur akeh + Protein. Nambah e sayur.<br><br><b>Sore:</b> Pisang 1.<br><br><b>Bengi 19.00:</b> Sayur + Protein, nasi sitik. Mandek 80% wareg.</div>
-<div class="card"><div class="coach"><b>Aturan Otomatis Makan:</b><br>NEK krasa wareg 80% -> MANDHEK, ngadek, mlaku 5 menit.<br>NEK 10 menit kemudian isih luwe tenan -> Nambah SAYUR tok, dudu nasi.<br>NEK bengi jam 21.00 luwe -> Ngombe banyu + turu. Ojo mangan.</div></div>
-</div>
-
-<div id="p-larang" class="page">
-<div class="head"><span class="badge">🚫 LARANGAN & ATURAN OTOMATIS</span><h1>Pantangan + Solusi</h1><p>Ora perlu WA, solusi ne wes neng kene.</p></div>
-<div class="card"><span class="tagred">PANTANGAN MAKAN AKEH</span><ul style="font-size:14px;line-height:1.7"><li>Ojo nambah nasi 2x.</li><li>Ojo mangan karo HP. Mangan 20 mnt alon.</li><li>Piring cilik, mandek 80% wareg.</li><li>Ojo mangan bengi jam 21.00 munggah.</li><li>Ojo ngentekno sisa anak nek wes wareg.</li></ul></div>
-<div class="card"><span class="tagred">PANTANGAN MAGER</span><ul style="font-size:14px;line-height:1.7"><li>Ojo anteng 2 jam neng pasar. Tiap 1 jam mlaku muter lapak 2 mnt.</li><li>Turu awan max 30 mnt.</li><li>Home Workout mung 15 mnt, 2x seminggu.</li></ul></div>
-<div class="card"><b>🤖 ATURAN OTOMATIS - NEK ONO KENDALA</b><table><tr><th>Kendala</th><th>Solusi (Ojo WA)</th></tr>
-<tr><td>Dengkul nyeri pas lari</td><td>Mandek lari, ganti mlaku tok 15 mnt. Nek 2 dino ora ilang, baru WA.</td></tr>
-<tr><td>Udan sore</td><td>Ganti Home Workout 15 mnt neng omah. Ojo skip.</td></tr>
-<tr><td>Kesel nemen bar kulaan</td><td>LIBUR. Turu gasik. Sesuk lanjut maneh.</td></tr>
-<tr><td>Kepingin mangan akeh</td><td>Ngombe 2 gelas banyu + mangan sayur disik + tunggu 10 mnt.</td></tr>
-<tr><td>Anak lomba Sabtu</td><td>Fokus lomba. Latihan libur. Ora popo.</td></tr>
-<tr><td>Ketiduran, lali latihan</td><td>Ojo dikejar sesuk e. Lanjut jadwal sesuk e ae. Ojo dobel.</td></tr></table></div>
-</div>
-
-<div id="p-tidur" class="page">
-<div class="head"><span class="badge">🛌 TIDUR & 8 MINGGU</span><h1>Pulih Itu Latihan</h1><p>Turu 22.00, tangi 04.30. HP dideleh jam 22.00.</p></div>
-<div class="card"><b>🗺️ Rencana 8 Minggu</b><table><tr><th>Minggu</th><th>Target</th></tr><tr><td><b>1-2 Adaptasi</b></td><td>Lari 1 mnt + mlaku 2 mnt x6. Langkah 6000/dino.</td></tr><tr><td><b>3-4 Konsisten</b></td><td>Lari 2 mnt + mlaku 1 mnt x6. Push Up 3x10.</td></tr><tr><td><b>5-6 Kuat</b></td><td>Lari terus 15 mnt. BB stabil 72-74kg.</td></tr><tr><td><b>7-8 Sehat</b></td><td>Lari 20-25 mnt santai. Langkah 8000/dino.</td></tr></table></div>
-<div class="card"><b>🏊 Lomba Renang Anak</b><p style="font-size:14px;line-height:1.6">Turu 21.00. Sarapan nasi sitik + telor + pisang. Tugas Bapak: "Bapak bangga, menang kalah ora masalah."</p></div>
-<div class="card"><div class="good"><b>✅ Evaluasi Mingguan (Dewe, 2 Menit, Minggu Bengi)</b><br>Takok o dewe 3 iki, ora usah lapor WA:<br>1. Minggu iki latihan piro dino? (Target 3-4 dino)<br>2. Mangan kebablasan piro dino? (Target max 1 dino)<br>3. Turu jam piro rata-rata? (Target 22.00)<br><br>Nek 2 dari 3 apik = Minggu iki BERHASIL. Lanjut minggu ngarep.</div></div>
-</div>
-
-<nav class="nav">
-<button class="on" onclick="show('p-latihan',this)">🏃<br>Latihan</button>
-<button onclick="show('p-makan',this)">🥗<br>Pola Makan</button>
-<button onclick="show('p-larang',this)">⚠️<br>Larangan</button>
-<button onclick="show('p-tidur',this)">🛌<br>Tidur & Rest</button>
-</nav>
+<div id="p-makan" class="page"><div class="head"><span class="badge">🥗 POLA MAKAN</span><h1>Atur Porsi</h1><p>1/2 Sayur, 1/4 Protein, 1/4 Nasi.</p></div><div class="card"><b>Sarapan:</b> Telor 2 + Pisang 1 + Banyu 2 gelas.<br><br><b>Awan:</b> Nasi piring cilik + Sayur akeh + Protein.<br><br><b>Sore:</b> Pisang 1.<br><br><b>Bengi:</b> Sayur + Protein, nasi sitik. Mandek 80% wareg.</div></div>
+<div id="p-larang" class="page"><div class="head"><span class="badge">🚫 LARANGAN</span><h1>Pantangan</h1></div><div class="card"><b>MAKAN AKEH:</b><ul><li>Ojo nambah nasi 2x.</li><li>Piring cilik, mangan 20 mnt alon.</li><li>Mandek 80% wareg.</li><li>Ojo mangan jam 21.00 munggah.</li></ul><b>MAGER:</b><ul><li>Tiap 1 jam mlaku muter lapak 2 mnt.</li><li>Turu awan max 30 mnt.</li></ul></div></div>
+<div id="p-tidur" class="page"><div class="head"><span class="badge">🛌 TIDUR</span><h1>Pulih Itu Latihan</h1><p>Turu 22.00, tangi 04.30.</p></div><div class="card"><b>8 Minggu:</b><br>1-2: Lari 1 mnt + mlaku 2 mnt x6<br>3-4: Lari 2 mnt + mlaku 1 mnt x6<br>5-6: Lari 15 mnt terus<br>7-8: Lari 20-25 mnt santai</div></div>
+<nav class="nav"><button class="on" onclick="show('p-latihan',this)">🏃<br>Latihan</button><button onclick="show('p-makan',this)">🥗<br>Pola Makan</button><button onclick="show('p-larang',this)">⚠️<br>Larangan</button><button onclick="show('p-tidur',this)">🛌<br>Tidur & Rest</button></nav>
 <script>
-const DATA={
-Senin:{judul:"Lari Perdana / Gowes",waktu:"Sore 15.30 - 16.30",pesan:"Dino pertama. Mung 1 menit mlayu, 2 menit mlaku. Ora perlu banter.",list:[["Pemanasan Mlaku (5 Menit)","Mlaku biasa."],["Lari Pelan + Mlaku (18 Menit)","1 mnt lari pelan + 2 mnt mlaku, baleni 6x."],["Pendinginan + Stretching (5 Menit)","Mlaku santai."]]},
-Selasa:{judul:"Gowes + Home Workout",waktu:"Sore 15.30 - 16.30",pesan:"Gowes kanggo jantung, Workout kanggo tangan & boyok ben kuat ngangkat barang.",list:[["Gowes Santai (60 Menit)","Rute datar, santai."],["Home Workout (15 Menit)","Push Up 3x8, Squat 3x12, Plank 3x20 detik."]]},
-Rabu:{judul:"Rest Aktif - Nganter Anak Les",waktu:"Sore - Nganter Les Renang",pesan:"Dino rest. Awak butuh pulih. Stretching 15 menit neng pinggir kolam.",list:[["Nganter Anak Les Renang","Stretching 15 mnt."],["Mlaku Santai 15 Menit","Mlaku muter kolam."]]},
-Kamis:{judul:"Gowes Pemulihan Aktif",waktu:"Sore 16.00 - 17.00",pesan:"Awak wes segar maneh. Gowes melancarkan darah tanpa bebani dengkul.",list:[["Pemanasan Kaki (5 Menit)","Cek ban & rem."],["Gowes Santai (45 Menit)","Santai, nikmati sore."],["Lari Pelan (15 Menit)","Pelan ae, nek kesel mlaku."]]},
-Jumat:{judul:"Home Workout + Lari Interval",waktu:"Sore 15.30 - 16.30",pesan:"Mung 30 menit. Bar iku enteng. Mangan 80% wareg.",list:[["Home Workout (15 Menit)","Push Up, Squat, Plank."],["Lari Interval (16 Menit)","1 mnt lari + 1 mnt mlaku x8."]]},
-Sabtu:{judul:"Gowes Keluarga / Lomba Anak",waktu:"Sore 15.30 - 17.00",pesan:"Nek ono Lomba Renang Anak, FOKUS LOMBA. Gowes libur.",list:[["Gowes Keluarga (60 Menit)","Ajak bojo & anak."],["Waktu Keluarga","Kumpul, dolan bareng."]]},
-Minggu:{judul:"Gowes Santai + Evaluasi Dewe",waktu:"Sore 15.30 - 16.30",pesan:"Evaluasi dewe 2 menit: Latihan piro dino? Mangan kebablasan piro dino? Turu jam piro? Nek 2 dari 3 apik = Berhasil.",list:[["Gowes Santai (45 Menit)","Nek ora kulaan."],["Evaluasi Dewe (2 Menit)","Takok 3 pertanyaan neng menu Tidur & Rest."]]}
+const DATA={Senin:{judul:"Lari Perdana",waktu:"Sore 15.30 - 16.30",pesan:"Mung 1 menit mlayu, 2 menit mlaku.",list:[["Pemanasan Mlaku 5 Menit","Mlaku biasa."],["Lari Pelan + Mlaku 18 Menit","1 mnt lari + 2 mnt mlaku x6."],["Pendinginan 5 Menit","Stretching."]]},
+Selasa:{judul:"Gowes + Home Workout",waktu:"Sore 15.30 - 16.30",pesan:"Gowes kanggo jantung, Workout kanggo tangan & boyok.",list:[["Gowes 60 Menit","Santai."],["Home Workout 15 Menit","Push Up 3x8, Squat 3x12, Plank 3x20 detik."]]},
+Rabu:{judul:"REST - Barengi Anak Renang",waktu:"Sore - Les Renang",pesan:"REST. Barengi anak les renang, stretching 15 menit. Ojo gowes, ojo lari.",list:[["Barengi Anak Les Renang","Stretching 15 mnt."],["Mlaku Santai 15 Menit","Mlaku muter kolam."]]},
+Kamis:{judul:"Gowes Pemulihan",waktu:"Sore 16.00 - 17.00",pesan:"Awak wes segar. Gowes tanpa bebani dengkul.",list:[["Pemanasan 5 Menit","Cek ban & rem."],["Gowes 45 Menit","Santai."],["Lari Pelan 15 Menit","Pelan ae."]]},
+Jumat:{judul:"Workout + Lari Interval",waktu:"Sore 15.30 - 16.30",pesan:"Mung 30 menit. Mangan 80% wareg.",list:[["Home Workout 15 Menit","Push Up, Squat, Plank."],["Lari Interval 16 Menit","1 mnt lari + 1 mnt mlaku x8."]]},
+Sabtu:{judul:"Gowes Keluarga / Lomba Anak",waktu:"Sore 15.30 - 17.00",pesan:"Nek ono Lomba, FOKUS LOMBA.",list:[["Gowes Keluarga 60 Menit","Ajak bojo & anak."],["Waktu Keluarga","Kumpul."]]},
+Minggu:{judul:"Gowes Santai + Evaluasi",waktu:"Sore 15.30 - 16.30",pesan:"Evaluasi dewe 2 menit.",list:[["Gowes Santai 45 Menit","Nek ora kulaan."],["Evaluasi Dewe 2 Menit","Takok 3 pertanyaan."]]}
 };
 let done=JSON.parse(localStorage.getItem('done')||'{}');
-let days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu']; let curDay=days[new Date().getDay()];
+let kulaan=JSON.parse(localStorage.getItem('kulaanDays')||'{}');
+let days=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu']; let order=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+let curDay=days[new Date().getDay()];
 function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));el.classList.add('on');window.scrollTo(0,0)}
-function render(){
-let isKulaan=document.getElementById('kulaan').checked;
-document.getElementById('days').innerHTML=days.slice(1).concat(['Minggu']).map(d=>`<button class="${d===curDay?'on':''}" onclick="curDay='${d}';render()">${d}</button>`).join('');
-let D=DATA[curDay];
-document.getElementById('tagHari').innerText=curDay;
-document.getElementById('judulHari').innerText=isKulaan?'LIBUR TOTAL - Kulaan':D.judul;
-document.getElementById('waktuHari').innerText=isKulaan?'Fokus jualan & kulaan. Teko omah langsung mangan + turu.':D.waktu;
-document.getElementById('pesanCoach').innerText=isKulaan?'Dino kulaan dudu dino males. Awakmu nyambut gawe abot, butuh pulih. Ojo latihan.':D.pesan;
-document.getElementById('hariLabel').innerText=curDay;
-let list=isKulaan?[["Jualan Pasar 05.00 - 10.00","Jualan koyo biasa."],["Kulaan Surabaya / Malang","Budal, ati-ati."],["Istirahat Total","Mangan 80% wareg, turu gasik."]]:D.list;
-document.getElementById('listLatihan').innerHTML=list.map((t,i)=>{let k=curDay+'-'+i;return `<label class="task"><input type="checkbox" ${done[k]?'checked':''} onchange="toggle('${k}',this.checked)"><div><b>${t[0]}</b><br><small>${t[1]}</small></div></label>`}).join('');
-let total=0,ok=0;for(let h in DATA){DATA[h].list.forEach((_,i)=>{total++;if(done[h+'-'+i])ok++})}document.getElementById('prog').innerText=Math.round(ok/total*100)+'% ('+ok+'/'+total+')';document.getElementById('fill').style.width=Math.round(ok/total*100)+'%';
-}
+function toggleKulaan(v){kulaan[curDay]=v;localStorage.setItem('kulaanDays',JSON.stringify(kulaan));render()}
 function toggle(k,v){done[k]=v;localStorage.setItem('done',JSON.stringify(done));render()}
-document.getElementById('kulaan').checked=localStorage.getItem('kulaan')==='true';
+function render(){
+let isKulaan=!!kulaan[curDay];
+document.getElementById('kulaan').checked=isKulaan;
+document.getElementById('kulaanHari').innerText=curDay;
+document.getElementById('days').innerHTML=order.map(d=>`<button class="${d===curDay?'on':''}" onclick="curDay='${d}';render()">${d}${kulaan[d]?' 🛻':''}${d==='Rabu'?' 😴':''}</button>`).join('');
+let D=DATA[curDay];let judul,waktu,pesan,list;
+if(isKulaan){judul='🛻 LIBUR - KULAAN (Dino Iki Tok)';waktu='Jualan 05.00 - 10.00, terus Budal Kulaan. Sesuk e NORMAL.';pesan='Dino iki KULAAN, libur latihan. Sesuk e NORMAL MANEH. REST mung dino iki + Rabu Renang.';list=[["Jualan Pasar 05.00 - 10.00","Jualan koyo biasa."],["Budal Kulaan","Ati-ati neng dalan."],["Teko Omah - Mangan + Turu Gasik","Mangan 80% wareg, turu 22.00."]];}
+else{judul=D.judul;waktu='Waktu Ideal: '+D.waktu;pesan=D.pesan;list=D.list;}
+document.getElementById('tagHari').innerText=curDay+(isKulaan?' • 🛻 KULAAN':curDay==='Rabu'?' • 😴 REST RENANG':'');
+document.getElementById('judulHari').innerText=judul;document.getElementById('waktuHari').innerText=waktu;document.getElementById('pesanCoach').innerText=pesan;document.getElementById('hariLabel').innerText=curDay;
+document.getElementById('listLatihan').innerHTML=list.map((t,i)=>{let k=curDay+'-'+i;return `<label class="task"><input type="checkbox" ${done[k]?'checked':''} onchange="toggle('${k}',this.checked)"><div><b>${t[0]}</b><br><small>${t[1]}</small></div></label>`}).join('');
+let total=0,ok=0;for(let h in DATA){DATA[h].list.forEach((_,i)=>{total++;if(done[h+'-'+i])ok++})}document.getElementById('prog').innerText=Math.round(ok/total*100)+'% ('+ok+'/'+total+')';document.getElementById('fill').style.width=Math.round(ok/total*100)+'%';}
 render();
 </script></body></html>
